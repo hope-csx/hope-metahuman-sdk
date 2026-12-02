@@ -279,13 +279,17 @@ playback accepts PCM16, Float32, A-law and mu-law, preserving split sample/frame
 boundaries. Its bounded queue rejects overload; silent underruns do not advance
 the speech clock. One Standard native device can be owned at a time.
 
+Use host graphics acceleration for Android emulator GLB tests. The legacy
+SwiftShader GLES mode advertises insufficient vertex uniforms for the pinned
+Filament glTF shaders; use a compatible GPU backend when testing Standard 3D.
+
 Use the pinned Flutter installation's bundled Dart, and run `flutter doctor -v`
 for native build problems. A token-endpoint 401 requires restoring the app's own
 login. Stream/transport errors require an explicit retry; neither user turns nor
 tools are automatically replayed. Do not log tokens, cookie headers or room leases.
 
 The archive's `VALIDATION.md` records executed checks and the device acceptance
-matrix. Automated protocol, Android/iOS build and native PCM integration gates
-run before private tagged releases. Device routing, acoustic echo and visual
+matrix. Automated protocol, Android/iOS build, rendered-frame readback and native media
+integration gates run before private tagged releases. Device routing, acoustic echo and visual
 lip-sync must also be checked with the target hardware and licensed avatar assets;
 emulator playback tests cannot establish those properties.
