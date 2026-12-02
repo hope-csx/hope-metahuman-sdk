@@ -158,7 +158,13 @@ ARKit-compatible morph targets; the renderer caches aliases across all meshes,
 interpolates speech poses, releases smoothly after interruption, and adds idle
 blink/gaze. Per-shape `scales` adjust a particular rig. `onReady` reports its normalized
 morph-target names after loading; `onError` reports asset/rig failures. The view
-centers the model and supplies default lighting. No model is bundled.
+centers the model and supplies default lighting. `framing` defaults to
+`AvatarFraming.bust`; select `head` or `full` for other layouts. Customize
+`cameraFov` (28 degrees by default), `cameraPosition`, `cameraTarget`, `background`
+and `idleAnimation` as needed. Vector overrides use the centered coordinate space
+after the model's longest dimension is scaled to two units. Changing camera
+options reloads the viewport. Skinned clothing remains visible during close
+framing. No model is bundled.
 
 Use `controller.transcript`, `interim`, `recording`, `busy` and `error` to build
 custom chrome. Render `ConversationRecordingBadge` using the current recording
