@@ -81,7 +81,7 @@ Choose by how much control you want:
 - **A React Native application** → copy the typed
   [`HopeMetahumanView`](./examples/react-native/components/HopeMetahumanView.tsx).
 - **A Flutter iOS or Android application** → the native Flutter SDK; see
-  [docs/flutter-api.md](./docs/flutter-api.md) and the separate
+  [docs/flutter-api.md](./docs/flutter-api.md), the [1.0.0 release notes](./docs/flutter-release-notes.md), and the separate
   [Standard](./examples/flutter-standard) / [Premium](./examples/flutter-premium) apps.
 - **A native iOS or macOS application** → the `HopeMetahuman` Swift package:
   the same protocol with native audio and SceneKit rendering, no WebView. See

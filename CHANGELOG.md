@@ -15,10 +15,6 @@ Each one will say so here.
 
 ### Added
 
-- Native Flutter integration guide and separate Standard/Premium mobile examples,
-  with recording consent, transcript, voice/text controls, tools and history UI.
-- Licensed-archive configuration tooling and public example integrity checks.
-
 - **Documented the three Metahuman tiers.** A Metahuman is now Standard 3D,
   Premium, or Ultra Premium. Standard 3D renders on the client from a GLB, as
   before; Premium and Ultra Premium are both live video from the service and are
@@ -153,3 +149,12 @@ No 3D avatar models are distributed here. Bring your own ARKit-compatible GLB,
 or load a platform-hosted model with your entitlement.
 
 [Unreleased]: https://github.com/cornerstonex/hope-metahuman-sdk/commits/main
+
+## Flutter SDK 1.0.0 — 2026-12-02
+
+- Published native Flutter integration documentation and combined, Standard and
+  Premium mobile examples with consent, transcripts, voice/text, tools and history.
+- Added licensed-archive configuration tooling and public example integrity checks.
+- Added [Flutter 1.0.0 release notes](docs/flutter-release-notes.md), including
+  automated validation results and the post-release tester handoff.
+- Commercial SDK source is delivered separately through the licensed release channel.
