@@ -15,6 +15,10 @@ Each one will say so here.
 
 ### Added
 
+- Native Flutter integration guide and separate Standard/Premium mobile examples,
+  with recording consent, transcript, voice/text controls, tools and history UI.
+- Licensed-archive configuration tooling and public example integrity checks.
+
 - **Documented the three Metahuman tiers.** A Metahuman is now Standard 3D,
   Premium, or Ultra Premium. Standard 3D renders on the client from a GLB, as
   before; Premium and Ultra Premium are both live video from the service and are

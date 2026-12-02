@@ -17,7 +17,7 @@ and redistribute:
 Copy any of it into your own project. Attribution is appreciated but the MIT
 terms in [`LICENSE`](LICENSE) are the whole of the obligation.
 
-## Commercial — the SDK bundles, which are _not_ in this repository
+## Commercial — SDK artifacts, which are _not_ in this repository
 
 The SDK itself is proprietary and is deliberately absent here:
 
@@ -25,14 +25,16 @@ The SDK itself is proprietary and is deliberately absent here:
 | ------------------------------------ | ---------------------------------- |
 | `hope-metahuman-embed.standalone.js` | `https://cdn.svc.hopemtp.app/sdk/` |
 
-That one file is the whole of it. The `@hope-metahuman/*` npm packages that were
+That file is the browser distribution. Native Swift and Flutter SDKs are delivered
+as commercially licensed source archives through private release channels. The `@hope-metahuman/*` npm packages that were
 once published to a restricted registry are retired: the bundle now exports the
 entire client API, so there is nothing an install could have provided that the
 CDN does not. Copies obtained under an agreement before the channel closed
 remain licensed on the same terms.
 
-These are built from a private repository, shipped minified and obfuscated, and
-licensed only under a commercial agreement with CornerstoneX. Using them
+SDK artifacts are built from a private repository and licensed only under a
+commercial agreement with CornerstoneX. Browser bundles are minified and
+obfuscated; native archives contain licensed implementation source. Using them
 requires a current entitlement; the full terms travel with the artifacts and are
 also published at
 [`docs/commercial-license.md`](docs/commercial-license.md).
@@ -67,3 +69,11 @@ through the platform rather than through a public repository.
 
 Bring your own ARKit-compatible GLB, or load a platform-hosted model with your
 entitlement. See [`docs/avatars.md`](docs/avatars.md).
+
+## Flutter SDK
+
+The Flutter SDK implementation is commercially licensed and distributed through
+licensed source archives. The Flutter guide and example in this repository are
+MIT licensed; no implementation source or avatar models are included. Applications
+resolve Flutter, LiveKit, Thermion/Filament and their dependencies separately and
+must retain their applicable license notices when distributing compiled binaries.

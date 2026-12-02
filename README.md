@@ -1,13 +1,13 @@
 # HOPE Metahuman SDK — examples and documentation
 
 Everything you need to put a talking Standard 3D or premium live-video
-Metahuman in a web or React Native application: worked examples, integration
+Metahuman in a web, React Native, Swift or Flutter application: worked examples, integration
 guides, and the API reference for the **HOPE Metahuman Service** SDK.
 
 [![License: MIT](https://img.shields.io/badge/Repository-MIT-blue.svg)](./LICENSE)
 [![SDK: Commercial](https://img.shields.io/badge/SDK%20bundles-Commercial-orange.svg)](./NOTICE.md)
 
-The current immutable SDK release documented here is **v0.1.19**. The
+The current immutable browser SDK release documented here is **v0.1.19**. The
 `/sdk/v0.1/` URL remains the patch-updating track.
 
 ```html
@@ -37,10 +37,11 @@ animation. The bundle embeds its own three.js, so there is nothing else to load.
 |                                     |                                                       |
 | ----------------------------------- | ----------------------------------------------------- |
 | **Here, MIT licensed**              | Examples, documentation, and tooling. Copy any of it. |
-| **Not here, commercially licensed** | The SDK bundle itself, delivered from the CDN.        |
+| **Not here, commercially licensed** | Browser bundles and licensed native source archives.  |
 
-The SDK is proprietary. It is built from a private repository, shipped minified
-and obfuscated, and requires a commercial agreement to use. This repository
+The SDK is proprietary and requires a commercial agreement. Browser bundles are
+built from a private repository and shipped minified and obfuscated. Swift and
+Flutter SDKs are distributed as licensed source archives through private releases. This repository
 shows you how to use it and documents every part of its API — it just does not
 contain its implementation.
 
@@ -79,6 +80,9 @@ Choose by how much control you want:
   own, and read the blendshape buffer yourself.
 - **A React Native application** → copy the typed
   [`HopeMetahumanView`](./examples/react-native/components/HopeMetahumanView.tsx).
+- **A Flutter iOS or Android application** → the native Flutter SDK; see
+  [docs/flutter-api.md](./docs/flutter-api.md) and the separate
+  [Standard](./examples/flutter-standard) / [Premium](./examples/flutter-premium) apps.
 - **A native iOS or macOS application** → the `HopeMetahuman` Swift package:
   the same protocol with native audio and SceneKit rendering, no WebView. See
   [docs/swift-api.md](./docs/swift-api.md).

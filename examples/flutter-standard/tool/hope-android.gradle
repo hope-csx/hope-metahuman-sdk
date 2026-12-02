@@ -1,0 +1,11 @@
+// Thermion 0.8.0 declares compileSdk 33. Its AndroidX dependencies require 34+.
+// Apply from the host android/build.gradle(.kts), before evaluating subprojects.
+subprojects { target ->
+    target.plugins.withId('com.android.library') {
+        if (target.name == 'thermion_flutter') {
+            target.extensions.getByName('androidComponents').finalizeDsl { dsl ->
+                dsl.compileSdk = 36
+            }
+        }
+    }
+}
