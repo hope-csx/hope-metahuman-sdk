@@ -38,6 +38,11 @@ Run `flutter pub get`. The archive includes package READMEs, generated Dart API
 reference in `api/`, dependency locks/notices in `third-party/`, and a native
 installation-test generator in `tool/`. Commit your application's own lockfile.
 
+Standard iOS simulator builds require Apple Silicon (arm64), matching the
+pinned Filament binaries. Set `ARCHS[sdk=iphonesimulator*] = arm64` in the app’s
+Xcode build settings. This does not restrict supported iPhones/iPads. The
+Standard and combined examples include this setting.
+
 On iOS, set the deployment target to 16 and add `NSMicrophoneUsageDescription`
 to `Runner/Info.plist`. Both Swift Package Manager and CocoaPods integration are
 provided. On Android, set `minSdk = 24`; the audio plugin contributes internet,
