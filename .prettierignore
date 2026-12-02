@@ -2,3 +2,11 @@ dist/
 coverage/
 pnpm-lock.yaml
 examples/static-chat/vendor/
+
+# Flutter generated native builds and licensed local installations.
+examples/flutter*/.dart_tool/
+examples/flutter*/build/
+examples/flutter*/vendor/
+examples/flutter*/ios/Flutter/ephemeral/
+examples/flutter*/ios/Pods/
+examples/flutter*/android/.gradle/

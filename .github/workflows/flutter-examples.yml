@@ -1,0 +1,26 @@
+name: Flutter public examples
+on:
+  pull_request:
+    paths: ['examples/flutter*/**', 'docs/flutter-api.md', 'scripts/test-flutter-configure.py', '.github/workflows/flutter-examples.yml']
+  push:
+    branches: [main]
+    paths: ['examples/flutter*/**', 'docs/flutter-api.md', 'scripts/test-flutter-configure.py', '.github/workflows/flutter-examples.yml']
+permissions:
+  contents: read
+jobs:
+  configure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/test-flutter-configure.py
+      - name: Keep licensed source and local overrides out of the public repository
+        run: |
+          python3 - <<'PY'
+          import pathlib, subprocess
+          files = subprocess.check_output(['git', 'ls-files', '-z'], text=True).split('\0')
+          forbidden = [f for f in files if f and (pathlib.PurePosixPath(f).name == 'pubspec_overrides.yaml' or '/vendor/' in f or f.startswith('packages/sdk-flutter'))]
+          if forbidden:
+              raise SystemExit('Private installation files tracked: ' + ', '.join(forbidden))
+          PY
+# Native package builds and integration tests run in the licensed SDK repository;
+# this public workflow never downloads commercial source or requires private credentials.

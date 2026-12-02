@@ -7,8 +7,9 @@ fixes, and pull requests are all welcome.
 
 This repository holds the **examples, documentation, and tooling** — all MIT
 licensed. The SDK itself is proprietary and is built and published from a
-private repository; it reaches this one only as a compiled bundle. See
-[NOTICE.md](./NOTICE.md).
+private repository. Web bundles and Swift binaries use their licensed release
+channels; Flutter source archives are delivered privately to licensed customers.
+None of that implementation belongs in this repository. See [NOTICE.md](./NOTICE.md).
 
 So a contribution here means one of:
 
@@ -58,12 +59,36 @@ available, so you can leave it to CI if you would rather not install one. With
 the bundle vendored it additionally covers the custom element, WebGL rendering,
 and the session lifecycle; without it, the page-level checks still run.
 
+## Flutter examples
+
+Use the Flutter/iOS/Android versions in [the Flutter guide](docs/flutter-api.md).
+The combined, Standard and Premium apps live under `examples/flutter*`. Each
+requires a licensed source archive configured with its `tool/configure.py`:
+
+```sh
+python3 scripts/test-flutter-configure.py
+cd examples/flutter-standard
+python3 tool/configure.py /path/to/HopeMetahumanFlutter-v1.0.0
+flutter pub get
+flutter analyze
+flutter build apk --debug
+# On macOS with Xcode:
+flutter build ios --simulator --debug
+```
+
+Repeat analysis/builds for each app you change. Run `flutter test` when changing
+the combined example's UI. Keep Standard free of LiveKit and Premium free of
+Filament. Public CI tests installation tooling without access to commercial
+source; native SDK integration and archive release checks run in the private
+implementation repository. Device/live-service acceptance is documented in the
+archive's `VALIDATION.md`.
+
 ## Conventions
 
-**Everything here is plain JavaScript.** No TypeScript, no build step. The
-examples must run from any static web server exactly as they appear in the
-repository — that is the point of them, and a build step would quietly break the
-promise the documentation makes.
+**Static browser examples use plain JavaScript without a build step.** Keep those
+examples runnable from a static web server. Framework and native examples use
+their documented toolchains; Flutter examples use Dart and native iOS/Android
+project files.
 
 **JSDoc on every exported function**, including `@param` and `@returns` where
 they apply. Say why the thing exists and what will surprise the reader; do not
@@ -78,9 +103,9 @@ confusing 404 in the console is worth having. A comment saying
 one, and handle the error cases — someone will copy this into production
 whatever the README says.
 
-**Never commit the SDK bundle or a GLB model.** Both are separately licensed and
-committing either would relicense someone else's property by accident. CI
-rejects them, and `examples/static-chat/vendor/` is git-ignored.
+**Never commit SDK bundles, licensed Flutter source archives, or GLB models.**
+Keep local installations, `vendor/`, `pubspec_overrides.yaml`, build output and
+credentials out of commits. CI checks for proprietary installation artifacts.
 
 ## Security-sensitive changes
 

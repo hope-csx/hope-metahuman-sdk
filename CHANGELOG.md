@@ -149,3 +149,12 @@ No 3D avatar models are distributed here. Bring your own ARKit-compatible GLB,
 or load a platform-hosted model with your entitlement.
 
 [Unreleased]: https://github.com/cornerstonex/hope-metahuman-sdk/commits/main
+
+## Flutter SDK 1.0.0 — 2026-12-02
+
+- Published native Flutter integration documentation and combined, Standard and
+  Premium mobile examples with consent, transcripts, voice/text, tools and history.
+- Added licensed-archive configuration tooling and public example integrity checks.
+- Added [Flutter 1.0.0 release notes](docs/flutter-release-notes.md), including
+  automated validation results and the post-release tester handoff.
+- Commercial SDK source is delivered separately through the licensed release channel.
